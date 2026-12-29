@@ -51,6 +51,7 @@ body { background: #0a1020; }
 .qz-next { margin-top: 14px; background: #ffc53d; color: #0a1020; border: 0; border-radius: 14px; padding: 14px 26px; font-size: 19px; font-weight: 800; cursor: pointer; font-family: inherit; }
 .qz-result { text-align: center; padding: 26px 0 10px; }
 .qz-big { font-size: 64px; font-weight: 900; color: #ffc53d; }
+.qz-of { font-size: 24px; font-weight: 800; color: #ffc53d; opacity: .92; margin-top: -2px; }
 .qz-verdict { font-size: 24px; font-weight: 800; color: #fff; margin-top: 6px; }
 .qz-split { font-size: 17px; color: #c2cade; margin-top: 6px; }
 .qz-fixes { margin-top: 26px; }
@@ -219,7 +220,7 @@ function render(){
 function renderResult(){
   const sc=score(), total=QUESTIONS.length;
   const verdict= sc>=total*0.9?'ممتاز! جاهز للامتحان': sc>=total*0.75?'حلو أوي، محتاج مراجعة بسيطة': sc>=total*0.5?'نص ونص، راجع الدروس اللي غلطت فيها':'محتاج تراجع المنهج من الأول';
-  let h='<div class="qz-result"><div class="qz-big" dir="ltr">'+ar(sc)+' / '+ar(total)+'</div><div class="qz-verdict">'+verdict+'</div><div class="qz-split">صح '+ar(sc)+' · غلط '+ar(total-sc)+'</div><button type="button" class="qz-next" id="again">جرّب تاني</button></div>';
+  let h='<div class="qz-result"><div class="qz-big">'+ar(sc)+'</div><div class="qz-of">من '+ar(total)+' سؤال</div><div class="qz-verdict">'+verdict+'</div><div class="qz-split">صح '+ar(sc)+' · غلط '+ar(total-sc)+'</div><button type="button" class="qz-next" id="again">جرّب تاني</button></div>';
   const wrong=QUESTIONS.map((q,i)=>({q,p:S.answers[i]})).filter(x=>x.p!==null&&x.p!==x.q.correct);
   if(wrong.length){h+='<div class="qz-fixes"><div class="qz-fixes-h">تصحيح الأخطاء</div>';
     wrong.forEach(({q,p})=>{h+='<div class="qz-fix"><div class="qz-fix-q">'+esc(q.q)+'</div><div class="qz-fix-wrong">إجابتك: '+esc(q.options[p])+'</div><div class="qz-fix-right">الصح: '+esc(q.options[q.correct])+'</div><div class="qz-fix-why">'+esc(q.why)+'</div></div>'});
