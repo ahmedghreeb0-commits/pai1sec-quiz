@@ -158,7 +158,7 @@ function renderReview(){
   const rv=document.getElementById('rv');
   let h='<div class="rv-prog"><span>خلّصت <b>'+ar(DONE.length)+'</b> من <b>'+ar(REVIEW.length)+'</b> درس</span><span>اضغط على الدرس يفتح</span></div>';
   if(QUICK&&QUICK.length){
-    h+='<details class="rv-card rv-quick" open><summary><span class="rv-num">!</span><span><span class="rv-h">قبل الامتحان بساعة</span><span class="rv-k">أسرع ١٠ حاجات تراجعها</span></span></summary><div class="rv-body"><ul class="rv-list">'+QUICK.map(q=>'<li><b>'+esc(q.label)+':</b> '+esc(q.detail)+'</li>').join('')+'</ul></div></details>';
+    h+='<details class="rv-card rv-quick" open><summary><span class="rv-num">!</span><span><span class="rv-h">قبل الامتحان بساعة</span><span class="rv-k">أسرع 11 حاجة تراجعها</span></span></summary><div class="rv-body"><ul class="rv-list">'+QUICK.map(q=>'<li><b>'+esc(q.label)+':</b> '+esc(q.detail)+'</li>').join('')+'</ul></div></details>';
   }
   let gi=0;
   UNITS.forEach(u=>{
@@ -235,3 +235,4 @@ render();
 </script>
 </body>
 </html>
+
